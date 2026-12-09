@@ -1,0 +1,174 @@
+/* The Dynamic Island. Position, size, colour and corner radius are driven from JS by the scroll position;
+   --content (0 → 1) fades the logo and links in once the dot has become a pill. */
+.island {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 90;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  color: #fff;
+  background: var(--brand);
+  border-radius: 999px;
+  --content: 0;
+  will-change: transform, width, height;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, calc(0.08 * var(--content))) inset,
+    0 18px 50px -14px rgba(22, 16, 30, calc(0.55 * var(--content)));
+}
+.island.on {
+  visibility: visible;
+}
+
+.isl-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: max-content;
+  height: 54px;
+  padding: 0 7px 0 20px;
+  opacity: var(--content);
+  white-space: nowrap;
+}
+.island:not(.formed) .isl-row,
+.island:not(.formed) .isl-panel {
+  pointer-events: none;
+}
+
+.isl-logo {
+  font: 700 17px/1 var(--logo);
+  letter-spacing: -0.04em;
+  color: #c9a2df; /* the purple, lifted for the dark island */
+  text-decoration: none;
+  margin-right: 14px;
+}
+.isl-logo span {
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.72);
+  margin-left: 2px;
+}
+.isl-nav {
+  display: flex;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.isl-nav a,
+.isl-panel a {
+  display: block;
+  padding: 9px 14px;
+  border-radius: 999px;
+  font: 500 14px/1 var(--sf);
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  transition: background 0.25s, color 0.25s;
+}
+.isl-nav a:hover,
+.isl-panel a:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+.isl-nav a.active,
+.isl-panel a.active {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+}
+.island .isl-cta {
+  margin-left: 6px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  font: 600 14px/1 var(--sf);
+  color: #fff;
+  background: var(--acc-btn);
+  text-decoration: none;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.25s;
+}
+.island .isl-cta:hover {
+  background: #b92e28;
+  transform: scale(1.04);
+}
+.island a:focus-visible,
+.island button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* phones: logo + menu button; tapping expands the island into a menu */
+.isl-menu {
+  display: none;
+  position: relative;
+  width: 36px;
+  height: 36px;
+  margin-left: auto;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+}
+.isl-menu i {
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  height: 2px;
+  border-radius: 2px;
+  background: #fff;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.isl-menu i:first-child {
+  top: 14px;
+}
+.isl-menu i:last-child {
+  top: 20px;
+}
+.island.open .isl-menu i:first-child {
+  transform: translateY(3px) rotate(45deg);
+}
+.island.open .isl-menu i:last-child {
+  transform: translateY(-3px) rotate(-45deg);
+}
+.isl-panel {
+  display: grid;
+  gap: 2px;
+  padding: 4px 10px 14px;
+  opacity: var(--content);
+}
+.isl-panel[hidden] {
+  display: grid; /* stays measurable; the island's height hides it */
+  visibility: hidden;
+}
+.isl-panel a {
+  padding: 14px 14px;
+  font-size: 17px;
+}
+.isl-panel .isl-cta {
+  margin: 8px 0 0;
+  text-align: center;
+  padding: 14px;
+  font-size: 16px;
+}
+
+@media (min-width: 720px) {
+  .isl-panel {
+    display: none !important;
+  }
+}
+@media (max-width: 719px) {
+  .isl-row {
+    height: 48px;
+    width: 100%;
+    padding: 0 6px 0 18px;
+  }
+  .isl-nav,
+  .isl-row > .isl-cta {
+    display: none;
+  }
+  .isl-menu {
+    display: block;
+  }
+  .isl-logo {
+    font-size: 16px;
+  }
+}

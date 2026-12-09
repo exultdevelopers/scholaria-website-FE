@@ -1,0 +1,21 @@
+{
+  "name": "scholaria-website",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Scholaria Eduzone marketing website: a scroll-driven sky from dawn to night.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.3.3",
+    "vite": "^6.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

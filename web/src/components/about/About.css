@@ -1,0 +1,266 @@
+/* About us: a sky over a giant "scholaria" horizon, pinned over one invisible screen per step. */
+.about {
+  position: relative;
+  background: #07060d;
+  --tx: #f6f1ea;
+  --tx2: rgba(246, 241, 234, 0.9);
+  --tx3: rgba(246, 241, 234, 0.78);
+}
+.about.morning {
+  --tx: var(--ink);
+  --tx2: rgba(14, 26, 58, 0.84);
+  --tx3: rgba(14, 26, 58, 0.8); /* over the blue morning sky */
+}
+/* at night and dawn a soft shade sits behind the words, so they stay readable over the glowing sky */
+.about-copy::before {
+  content: '';
+  position: absolute;
+  inset: -12vh -10vw -10vh -12vw;
+  background: radial-gradient(farthest-side at 40% 50%, rgba(14, 8, 30, 0.7), rgba(14, 8, 30, 0.58) 62%, transparent);
+  pointer-events: none;
+  transition: opacity 1.4s;
+  z-index: -1;
+}
+.about.morning .about-copy::before {
+  opacity: 0;
+}
+.about-stage {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 100svh;
+  overflow: hidden;
+}
+.about-steps {
+  position: relative;
+  margin-top: -100svh;
+  pointer-events: none;
+}
+.about-step {
+  height: 100svh;
+}
+.about-sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* the horizon: the logo, a silhouette at night and lit into its real colours by morning */
+.about-horizon {
+  position: absolute;
+  left: 50%;
+  bottom: -0.2em;
+  translate: -50% 0;
+  font: 700 21vw/0.86 var(--logo);
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  color: #0b0814;
+  transition:
+    color 2.2s cubic-bezier(0.4, 0, 0.2, 1),
+    text-shadow 2.2s;
+  pointer-events: none;
+  user-select: none;
+}
+.about.dawn .about-horizon {
+  color: #2a1636;
+  text-shadow: 0 -2px 0 rgba(255, 186, 140, 0.45);
+}
+.about.morning .about-horizon {
+  color: var(--brand);
+  text-shadow: 0 -2px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* ---------- the words ---------- */
+.about-copy {
+  position: absolute;
+  z-index: 0;
+  left: max(6vw, 24px);
+  top: 15vh;
+  width: min(40vw, 540px);
+  height: 62vh; /* the blocks inside are absolutely positioned; this gives the shade behind them its size */
+}
+.about-block {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s 0.7s;
+}
+.about-block.on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0.3s, 0.3s, 0s;
+}
+.about-kick {
+  font: 400 12px/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tx3);
+  margin-bottom: 18px;
+  transition: color 1.2s;
+}
+.about-h {
+  font: 700 clamp(36px, 4vw, 62px) / 1.02 var(--sf);
+  letter-spacing: -0.04em;
+  color: var(--tx);
+  text-wrap: balance;
+  transition: color 1.2s;
+}
+.about-h em {
+  display: block;
+  font: italic 400 1.06em/1.05 var(--ser);
+  letter-spacing: -0.01em;
+  color: #ffc58f;
+}
+.about.morning .about-h em {
+  color: var(--slate);
+}
+.about-lead {
+  margin-top: 22px;
+  max-width: 40ch;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.6;
+  color: var(--tx2);
+  text-wrap: pretty;
+}
+
+.about-pillars {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 16px;
+}
+.about-pillars li {
+  display: grid;
+  grid-template-columns: 7.2em 1fr;
+  align-items: baseline;
+  gap: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 220, 190, 0.22);
+}
+.about-pillars b {
+  font: italic 400 clamp(26px, 2.3vw, 34px) / 1 var(--ser);
+  color: #ffd9b0;
+}
+.about-pillars span {
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--tx2);
+}
+.about-pillars i {
+  display: block;
+  font: normal 400 11px/1.4 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tx3);
+  margin-bottom: 3px;
+}
+
+.about-stats {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  gap: clamp(22px, 3vw, 44px);
+}
+.about-stats b {
+  display: block;
+  font: 700 clamp(36px, 3.6vw, 54px) / 1 var(--logo);
+  letter-spacing: -0.04em;
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+}
+.about-stats span {
+  display: block;
+  margin-top: 6px;
+  font: 400 11px/1.3 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tx3);
+}
+.about-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 30px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  font: 600 15px/1 var(--sf);
+  color: #fff;
+  background: var(--acc-btn);
+  text-decoration: none;
+  box-shadow: 0 14px 30px -12px rgba(208, 54, 47, 0.7);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.25s;
+}
+.about-cta:hover {
+  background: #b92e28;
+  transform: translateY(-2px);
+}
+.about-cta span {
+  transition: transform 0.3s;
+}
+.about-cta:hover span {
+  transform: translateX(3px);
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 759px) {
+  .about-copy {
+    z-index: 0;
+    left: 22px;
+    right: 22px;
+    top: 84px;
+    width: auto;
+  }
+    .about-h {
+    font-size: clamp(30px, 8.4vw, 38px);
+  }
+  .about-lead {
+    font-size: 15px;
+  }
+  .about-pillars {
+    gap: 10px;
+  }
+  .about-pillars li {
+    grid-template-columns: 5.6em 1fr;
+    padding-top: 10px;
+  }
+  .about-pillars b {
+    font-size: 24px;
+  }
+  .about-pillars span {
+    font-size: 14.5px;
+  }
+  .about-stats b {
+    font-size: 32px;
+  }
+  .about-horizon {
+    font-size: 21.5vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-block,
+  .about-horizon {
+    transition: none;
+  }
+}
+/* phones: the words cover the top of the sky, so the shade is a firm band that fades out below them */
+@media (max-width: 759px) {
+  .about-copy {
+    height: 54svh;
+  }
+  .about-copy::before {
+    inset: -96px -22px -60px;
+    background: linear-gradient(rgba(14, 8, 30, 0.8), rgba(14, 8, 30, 0.72) 78%, transparent);
+  }
+}

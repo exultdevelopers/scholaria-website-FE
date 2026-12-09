@@ -1,0 +1,371 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 16px;
+  padding: clamp(16px, 3vw, 32px) max(5vw, 16px);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ---------- background ---------- */
+.hero .bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+/* exercise-book paper: a faint squared grid with a margin rule, fading out towards the edges */
+.hero .paper {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent calc(max(5vw, 16px) + 28px), rgba(255, 94, 87, 0.22) calc(max(5vw, 16px) + 28px), rgba(255, 94, 87, 0.22) calc(max(5vw, 16px) + 29px), transparent calc(max(5vw, 16px) + 29px)),
+    linear-gradient(rgba(14, 26, 58, 0.05) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgba(14, 26, 58, 0.05) 1px, transparent 1px) 0 0 / 32px 32px;
+  -webkit-mask: radial-gradient(120% 95% at 50% 45%, #000 45%, transparent 100%);
+  mask: radial-gradient(120% 95% at 50% 45%, #000 45%, transparent 100%);
+}
+.hero .glow {
+  position: absolute;
+  width: 64vmax;
+  height: 64vmax;
+  border-radius: 50%;
+  animation: drift 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+/* nothing animates while the hero is scrolled away */
+.hero.off .glow,
+.hero.off .hint i::after {
+  animation-play-state: paused;
+}
+.hero .g1 {
+  left: calc(82% - 32vmax);
+  top: calc(8% - 32vmax);
+  background: radial-gradient(circle, rgba(255, 214, 90, 0.5), transparent 62%);
+}
+.hero .g2 {
+  left: calc(8% - 32vmax);
+  top: calc(96% - 32vmax);
+  background: radial-gradient(circle, rgba(255, 94, 87, 0.22), transparent 62%);
+  animation-duration: 26s;
+  animation-delay: -8s;
+}
+@keyframes drift {
+  50% { transform: translate(6vmax, -4vmax) scale(1.1); }
+  100% { transform: translate(-4vmax, 5vmax) scale(0.94); }
+}
+.hero .ideas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- top and bottom bars ---------- */
+.hero .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.hero .wm {
+  font: 700 24px/1 var(--logo);
+  color: var(--brand);
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+.hero .wm span {
+  font-weight: 600;
+  color: var(--slate);
+  margin-left: 3px;
+  letter-spacing: -0.02em;
+}
+.hero .pillars {
+  font: 400 12px/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink2);
+}
+.hero .foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  font: 400 12px/1.4 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink2);
+}
+.hero .hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero .hint i {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--acc);
+}
+/* the ping is a ring that scales and fades (compositor only; a box-shadow ping repaints every frame) */
+.hero .hint i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(255, 94, 87, 0.5);
+  animation: ping 2s infinite;
+}
+@keyframes ping {
+  0% { transform: scale(1); opacity: 1; }
+  70%, 100% { transform: scale(3.5); opacity: 0; }
+}
+@media (max-width: 640px) {
+  .hero .pillars,
+  .hero .foot .tag {
+    display: none;
+  }
+}
+
+/* ---------- the word ---------- */
+.hero .stage {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: clamp(10px, 2vh, 22px);
+}
+.word {
+  position: relative; /* letters measure their offsets against the word */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  /* the same size the script fits it to (min(0.9 × width / 3.83, 40% of height)), so nothing jumps
+     when the script refines it after the font loads (layout shift) */
+  --fs0: min(23.5vw, 40vh, 400px);
+  font: 700 var(--fs, var(--fs0)) / 1.1 var(--sf);
+  /* exactly one line tall (two on tall screens), whatever the font is doing while it loads: nothing around it moves */
+  height: calc(var(--fs0) * 1.1);
+  align-content: center; /* the script fine-tunes the letter size inside this fixed box */
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.word .br {
+  display: none;
+  flex-basis: 100%;
+  height: 0;
+}
+.word.two .br {
+  display: block;
+}
+.word.two {
+  height: calc(var(--fs0) * 2.2);
+}
+/* tall screens: two lines from the very first paint (the script uses the same rule: width/height < 0.8) */
+@media (max-aspect-ratio: 4/5) {
+  .word {
+    --fs0: min(43.27vw, 26vh);
+    height: calc(var(--fs0) * 2.2);
+  }
+  .word .br {
+    display: block;
+  }
+}
+.l {
+  position: relative;
+  display: inline-block;
+}
+/* the letter as text: what you see without WebGL, and what the pointer hovers over */
+.l .base {
+  display: block;
+  color: var(--brand); /* same purple as the scholaria wordmark */
+}
+/* "Curio·us": purple + slate, the same pair as "scholaria·eduzone" in the logo; "us" links to About us */
+.l-us .base {
+  color: var(--slate);
+}
+.word .us {
+  display: inline-flex;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 0.08em;
+}
+.word .us:focus-visible {
+  outline-offset: 0.04em;
+}
+/* the i's dot, drawn separately so it can leave for the Dynamic Island */
+.l .tittle {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--brand);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 3;
+  will-change: transform, opacity;
+}
+.word:not(.ready) .base {
+  opacity: 0; /* hidden until the particles (or the plain fallback) are ready */
+}
+/* the crisp photo card that settles in once the particles have formed it */
+.l .card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-color: var(--paper);
+  transform: translate(-50%, -50%);
+  box-shadow:
+    0 0 0 1px rgba(107, 45, 139, 0.12),
+    0 24px 60px -18px rgba(62, 24, 82, 0.45);
+  will-change: transform, opacity;
+}
+/* WebGL layer for the particles: covers the whole hero so dust can drift beyond the word */
+.hero .matter {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1; /* above the neighbouring text letters, below the finished photo cards */
+}
+
+.hero .q {
+  font: italic 400 clamp(22px, 3.2vw, 40px) / 1.2 var(--ser);
+  color: var(--ink2);
+  text-align: center;
+}
+.hero .q-rot {
+  display: inline-flex;
+  color: var(--acc-ink);
+  vertical-align: bottom;
+}
+.hero .q-brand {
+  font: normal 700 0.86em/1 var(--logo);
+  letter-spacing: -0.04em;
+  color: var(--brand);
+}
+
+/* ---------- cursor (portalled to <body>) ---------- */
+.cur {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.cur.show {
+  opacity: 1;
+}
+/* --q: 0 = solid ink dot, 1 = clear glass ring. Size and --q are set every frame */
+.cur .ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  --q: 0;
+  --press: 1;
+  transform: translate(-50%, -50%) scale(var(--press));
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  background:
+    radial-gradient(120% 120% at 30% 22%, rgba(255, 255, 255, calc(0.22 * var(--q))), transparent 46%),
+    rgba(107, 45, 139, calc(1 - var(--q)));
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, calc(0.92 * var(--q))),
+    inset 0 -10px 26px rgba(14, 26, 58, calc(0.1 * var(--q))),
+    inset 0 12px 22px rgba(255, 255, 255, calc(0.3 * var(--q))),
+    0 0 0 1px rgba(107, 45, 139, calc(0.18 * var(--q))),
+    0 28px 60px -10px rgba(62, 24, 82, calc(0.3 * var(--q)));
+}
+.cur.down .ring {
+  --press: 0.86;
+}
+/* a word inside the cursor ring, e.g. "About us ↓" over "us" */
+.cur .lbl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%) scale(0.9);
+  padding: 9px 14px 8px;
+  border-radius: 999px;
+  font: 700 11px/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+  background: var(--brand);
+  box-shadow: 0 10px 30px -8px rgba(62, 24, 82, 0.5);
+  opacity: 0;
+  transition: opacity 0.25s, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.cur.labelled .lbl {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .glow,
+  .hero .hint i::after {
+    animation: none;
+  }
+}
+
+/* the shortcuts under the question: straight to the programmes, or to enquire */
+.hero-cta {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: clamp(18px, 3vh, 30px);
+}
+.hero-cta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 20px;
+  border-radius: 999px;
+  font: 600 15px/1 var(--sf);
+  color: #fff;
+  background: var(--brand);
+  text-decoration: none;
+  box-shadow: 0 12px 26px -12px rgba(107, 45, 139, 0.7);
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background 0.25s;
+}
+.hero-cta a:hover {
+  transform: translateY(-2px);
+  background: #7a3a9c;
+}
+.hero-cta a span {
+  transition: transform 0.3s;
+}
+.hero-cta a:hover span {
+  transform: translateX(3px);
+}
+.hero-cta a.ghost {
+  color: var(--brand);
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 0 0 1.5px rgba(107, 45, 139, 0.35);
+}
+.hero-cta a.ghost:hover {
+  background: #fff;
+}
+/* the pause-animations switch sits at the right of the top bar */
+.hero .pillars {
+  margin-left: auto;
+}
+.hero .hero-motion {
+  order: 3;
+}

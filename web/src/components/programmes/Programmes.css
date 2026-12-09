@@ -1,0 +1,234 @@
+/* Programmes: a dark room, a beam of light and a prism. The stage is pinned over one invisible screen per step. */
+.prog {
+  position: relative;
+  background: #0b0912;
+  color: #f4efe6;
+}
+.prog-stage {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 100svh;
+  overflow: hidden;
+  background:
+    radial-gradient(70% 60% at 62% 55%, rgba(60, 40, 90, 0.35), transparent 70%),
+    radial-gradient(40% 40% at 40% 58%, rgba(255, 236, 200, 0.05), transparent 70%),
+    linear-gradient(#0b0912, #0e0b18 60%, #0b0912);
+}
+.prog-steps {
+  position: relative;
+  margin-top: -100svh;
+  pointer-events: none;
+}
+.prog-step {
+  height: 100svh;
+}
+.prog-light {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* skill names at the ends of the rays (positioned from JS) */
+.prog-labels {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+.prog-labels li {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  will-change: transform;
+  white-space: nowrap;
+  font: 400 11px/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c);
+  padding: 5px 8px 4px;
+  border-radius: 6px;
+  background: rgba(8, 6, 14, 0.78);
+  translate: -100% -150%;
+}
+
+/* ---------- the words ---------- */
+.prog-copy {
+  position: absolute;
+  left: max(6vw, 24px);
+  top: 15vh;
+  width: min(34vw, 470px);
+}
+.prog-block {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s 0.7s;
+}
+.prog-block.on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0.25s, 0.25s, 0s;
+}
+.prog-kick {
+  font: 400 12px/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(244, 239, 230, 0.55);
+  margin-bottom: 18px;
+}
+.prog-kick i {
+  font-style: normal;
+  opacity: 0.5;
+}
+.prog-h {
+  font: 700 clamp(34px, 3.7vw, 58px) / 1.02 var(--sf);
+  letter-spacing: -0.04em;
+  color: #fff;
+  text-wrap: balance;
+}
+.prog-h em {
+  display: block;
+  font: italic 400 1.06em/1.05 var(--ser);
+  letter-spacing: -0.01em;
+  background: linear-gradient(90deg, #ff8a6a, #ffd36a 30%, #7fe0a6 55%, #7fb8ff 78%, #c58bff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.prog-lead {
+  margin-top: 22px;
+  max-width: 36ch;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.55;
+  color: rgba(244, 239, 230, 0.72);
+  text-wrap: pretty;
+}
+
+/* progress */
+.prog-dots {
+  position: absolute;
+  z-index: 5; /* above the scrapbook layer */
+  left: max(6vw, 24px);
+  bottom: 6vh;
+  display: flex;
+  gap: 4px;
+}
+.prog-dots button {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.prog-dots button::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  translate: -50% -50%;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.5);
+  transition: width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.3s;
+}
+.prog-dots button.past::after {
+  background: rgba(255, 255, 255, 0.5);
+}
+.prog-dots button.on::after {
+  width: 18px;
+  background: #fff4e2;
+}
+
+/* ---------- the rest of the page on a dark section ---------- */
+.on-dark .cur .ring {
+  background:
+    radial-gradient(120% 120% at 30% 22%, rgba(255, 255, 255, calc(0.22 * var(--q))), transparent 46%),
+    rgba(255, 244, 226, calc(1 - var(--q)));
+}
+.on-dark .island {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 18px 50px -14px rgba(0, 0, 0, 0.7);
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 759px) {
+  .prog-labels {
+    display: none;
+  }
+  .prog-copy {
+    left: 22px;
+    right: 22px;
+    top: 84px;
+    width: auto;
+  }
+    .prog-h {
+    font-size: clamp(28px, 8vw, 36px);
+  }
+  .prog-lead {
+    font-size: 15px;
+  }
+  .prog-dots {
+    left: 16px;
+    bottom: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prog-block {
+    transition: none;
+  }
+}
+
+/* ---------- the scrapbook steps: the spectrum dims to a warm lamp over the book ---------- */
+.prog-light {
+  transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.prog.booked .prog-light {
+  opacity: 0.18;
+}
+.prog-lamp {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(42% 46% at 50% 54%, rgba(255, 214, 150, 0.32), transparent 70%),
+    radial-gradient(70% 70% at 50% 54%, rgba(120, 70, 40, 0.18), transparent 75%);
+  opacity: 0;
+  transition: opacity 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+.prog.booked .prog-lamp {
+  opacity: 1;
+}
+
+/* the ideas around the book: like the first page, they light up and connect as you explore */
+.prog-ideas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.prog.booked .prog-ideas {
+  opacity: 1;
+}
+.prog-ideas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

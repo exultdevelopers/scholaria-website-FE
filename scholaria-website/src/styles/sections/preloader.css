@@ -1,0 +1,24 @@
+/* Loading screen shown while fonts and cloud sprites are prepared. */
+#pre {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(#9fc7f0, #fce3d2);
+  transition:
+    opacity 1s,
+    filter 1s,
+    transform 1.2s;
+}
+#pre.done {
+  opacity: 0;
+  filter: blur(24px);
+  transform: scale(1.2);
+  pointer-events: none;
+}
+#pre p {
+  font: 500 18px var(--disp);
+  color: #0e1a3a;
+  letter-spacing: -0.02em;
+}

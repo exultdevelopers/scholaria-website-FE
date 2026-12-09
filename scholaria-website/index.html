@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>
+      Scholaria Eduzone · Life skills, creativity and experiential learning for children
+    </title>
+    <meta
+      name="description"
+      content="Scholaria Eduzone nurtures young minds through experiential learning, creative exploration and life skills: Junior Skill Seed Program, Akam and The Art of Learning."
+    />
+    <link rel="canonical" href="https://scholariaeduzone.com/" />
+    <meta name="theme-color" content="#9FC7F0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Scholaria Eduzone" />
+    <meta property="og:title" content="Curious? Every scholar begins with a question." />
+    <meta
+      property="og:description"
+      content="Experiential learning, creative exploration and life skills for children: Junior Skill Seed Program, Akam and The Art of Learning."
+    />
+    <meta property="og:url" content="https://scholariaeduzone.com/" />
+    <meta property="og:image" content="https://scholariaeduzone.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://scholariaeduzone.com/og.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "EducationalOrganization",
+        "name": "Scholaria Eduzone",
+        "url": "https://scholariaeduzone.com/",
+        "email": "Scholariaeduzone@gmail.com",
+        "telephone": "+91-89215-65598",
+        "sameAs": [
+          "https://www.instagram.com/scholaria_eduzone/",
+          "https://www.youtube.com/@ScholariaEduzone"
+        ]
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Nunito:wght@400..900&family=Unbounded:wght@200..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="pre" aria-hidden="true">
+      <p>Counting clouds… <span id="pct">0</span>%</p>
+    </div>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="isl" viewBox="0 0 200 150">
+          <path d="M26 92C40 122 70 146 100 148C130 146 160 122 174 92Z" fill="#8C7A6B" />
+          <path d="M58 98C74 128 92 144 100 148C112 140 128 120 142 98Z" fill="#6E5E52" />
+          <path d="M150 104l8 22 6-24z" fill="#6E5E52" />
+          <ellipse cx="100" cy="92" rx="76" ry="19" fill="var(--isl)" />
+          <ellipse cx="94" cy="87" rx="58" ry="9" fill="#fff" opacity=".28" />
+        </symbol>
+        <symbol id="o-seed" viewBox="0 0 200 150">
+          <path
+            d="M100 90C100 72 97 60 102 40"
+            stroke="#2F8F57"
+            stroke-width="5"
+            fill="none"
+            stroke-linecap="round"
+          />
+          <path d="M100 64C84 52 72 56 66 66C80 73 93 71 100 64Z" fill="#3DBE7A" />
+          <path d="M102 48C118 32 134 36 140 45C125 57 111 55 102 48Z" fill="#5BD893" />
+          <path
+            d="M104 47C116 42 126 42 134 45"
+            stroke="#fff"
+            stroke-opacity=".5"
+            stroke-width="2"
+            fill="none"
+          />
+          <ellipse cx="100" cy="91" rx="11" ry="6" fill="#A0703F" />
+          <circle cx="60" cy="88" r="4" fill="#fff" opacity=".7" />
+          <circle cx="140" cy="94" r="3" fill="#fff" opacity=".6" />
+        </symbol>
+        <symbol id="o-comp" viewBox="0 0 200 150">
+          <rect x="94" y="78" width="12" height="14" rx="3" fill="#5A3FE0" />
+          <circle cx="100" cy="52" r="30" fill="#fff" stroke="#7B5CFF" stroke-width="6" />
+          <circle cx="100" cy="52" r="21" fill="#F1ECFF" />
+          <path d="M100 30L107 52H93Z" fill="#FF5E57" />
+          <path d="M93 52H107L100 74Z" fill="#7B5CFF" />
+          <circle cx="100" cy="52" r="3.5" fill="#fff" />
+          <path d="M142 26l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#FFE27A" />
+        </symbol>
+        <symbol id="o-kite" viewBox="0 0 200 150">
+          <path
+            d="M120 78C110 92 98 82 86 92"
+            stroke="#0E1A3A"
+            stroke-opacity=".6"
+            stroke-width="2"
+            fill="none"
+          />
+          <path d="M120 12L148 44H120Z" fill="#FFC23D" />
+          <path d="M120 12V44H92Z" fill="#FF6A3D" />
+          <path d="M92 44H120V80Z" fill="#FF5E8A" />
+          <path d="M120 44H148L120 80Z" fill="#4FB3FF" />
+          <path d="M112 86l-6 4 6 3zM102 82l-6 3 6 4z" fill="#FF5E57" />
+          <circle cx="70" cy="90" r="7" fill="#FF6A3D" />
+          <circle cx="132" cy="95" r="5" fill="#4FB3FF" />
+          <circle cx="148" cy="89" r="3.5" fill="#FFC23D" />
+        </symbol>
+        <radialGradient id="lg">
+          <stop offset="0" stop-color="#fff" />
+          <stop offset=".35" stop-color="#FFF4B8" />
+          <stop offset=".75" stop-color="#FFD43B" />
+          <stop offset="1" stop-color="#FFB703" />
+        </radialGradient>
+        <symbol id="spl" viewBox="0 0 36 36">
+          <g stroke="#FFE680" stroke-linecap="round">
+            <path d="M18 2v6M18 28v6M2 18h6M28 18h6" stroke-width="2.2" />
+            <path
+              d="M6.7 6.7l4 4M29.3 6.7l-4 4M6.7 29.3l4-4M29.3 29.3l-4-4"
+              stroke-width="1.6"
+              opacity=".75"
+            />
+          </g>
+          <circle cx="18" cy="18" r="8.5" fill="url(#lg)" />
+          <circle cx="15.5" cy="15.5" r="2.6" fill="#fff" opacity=".9" />
+        </symbol>
+        <symbol id="spk" viewBox="0 0 36 36">
+          <circle cx="18" cy="18" r="17" fill="#4E9A2A" />
+          <path d="M18 6l3.2 8.8L30 18l-8.8 3.2L18 30l-3.2-8.8L6 18l8.8-3.2z" fill="#fff" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav">
+      <a class="brand" href="#a0" data-cursor="Home" aria-label="Scholaria Eduzone, back to top"
+        ><span class="wm" aria-hidden="true">scholaria</span
+        ><span class="ez" aria-hidden="true">eduzone</span></a
+      >
+      <a class="l" href="#a3">Programmes</a><a class="l" href="#a4">How it feels</a
+      ><a class="l" href="#a5">Stories</a><a class="l" href="#a7">Contact</a>
+      <button
+        class="hunt"
+        id="hunt"
+        aria-expanded="false"
+        aria-label="Curiosity hunt: 0 of 7 sparks found"
+      >
+        <svg aria-hidden="true"><use href="#spk" /></svg><span class="ht">Sparks</span
+        ><span class="pd" id="pd" aria-hidden="true"
+          ><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+        ></span>
+        <span class="hpop" role="note"
+          ><b>Curiosity hunt</b>Seven glowing sparks are hidden in the sky as you scroll. Tap one to
+          collect a surprising fact. Find all seven to earn the Star Scholar badge.
+          <span id="hcount">0 of 7 found so far.</span></span
+        >
+      </button>
+      <a class="btn pri sm mag" href="#a7" data-cursor="Enquire">Enquire</a>
+    </header>
+
+    <nav class="alti" aria-label="Altitude">
+      <div class="rail"></div>
+      <div class="mk" id="mk"></div>
+      <div class="rd" id="rd">0 m</div>
+    </nav>
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+    <div id="wisp" aria-hidden="true"></div>
+    <div id="wipe" aria-hidden="true"></div>
+    <div id="sheet" role="dialog" aria-modal="true" aria-label="Programme"></div>
+
+    <main id="main" tabindex="-1">
+      <section class="alt hero" id="a0" data-alt>
+        <canvas class="ideas" id="ideas" aria-hidden="true"></canvas>
+        <div class="wrap">
+          <div class="pill">Education · Creation · Exploration</div>
+          <h1 class="word" id="word" aria-label="Curious?"></h1>
+          <p class="q">Every scholar begins with a question.</p>
+          <p class="lead">
+            Scholaria Eduzone nurtures young minds through experiential learning, creative
+            exploration and life skills, so the next generation can learn, grow and lead.
+          </p>
+          <div class="cta">
+            <a class="btn pri mag" href="#a1" data-cursor="Climb">Start the climb ↓</a
+            ><a class="btn gl mag" href="#a3" data-cursor="Explore">Explore programmes</a>
+          </div>
+          <p class="hint" id="hint">Move your cursor across the sky. You are the wind.</p>
+          <button class="spark" style="top: -8px; left: 4%" aria-label="Curiosity spark">
+            <svg aria-hidden="true"><use href="#spl" /></svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="alt" id="a1" data-alt>
+        <div class="wrap">
+          <p class="kick"><b>500 m</b> Who we are</p>
+          <h2 class="rv">We don't fill minds. We <em>open skies.</em></h2>
+          <p class="lead rv">
+            An educational initiative shaping well-rounded young scholars through structured
+            programmes in life skills, creative arts and general awareness.
+          </p>
+          <div class="deck" id="deck"></div>
+          <button class="spark" style="top: 20px; right: 0" aria-label="Curiosity spark">
+            <svg aria-hidden="true"><use href="#spl" /></svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="alt" id="a2" data-alt>
+        <div class="wrap">
+          <p class="kick"><b>1.2 km</b> Altitude check</p>
+          <h2 class="rv">Every big climb starts <em>small.</em></h2>
+          <div class="stats">
+            <div class="stat glass">
+              <div class="num"><span class="cnt" data-to="3">0</span>+</div>
+              <p>Programmes<small>Each one a different way to learn</small></p>
+            </div>
+            <div class="stat glass">
+              <div class="num"><span class="cnt" data-to="100">0</span>+</div>
+              <p>Young scholars<small>And counting, every season</small></p>
+            </div>
+            <div class="stat glass">
+              <div class="num" aria-label="Infinite">
+                <svg viewBox="0 0 100 50" aria-hidden="true">
+                  <path
+                    class="base"
+                    d="M50 25C40 8 18 8 18 25S40 42 50 25 82 8 82 25 60 42 50 25Z"
+                  />
+                  <path d="M50 25C40 8 18 8 18 25S40 42 50 25 82 8 82 25 60 42 50 25Z" />
+                </svg>
+              </div>
+              <p>Curiosity<small>The one thing we never run out of</small></p>
+              <button class="spark" style="top: 24px; right: 24px" aria-label="Curiosity spark">
+                <svg aria-hidden="true"><use href="#spl" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="alt" id="a3" data-alt>
+        <div class="wrap">
+          <p class="kick"><b>2 km</b> Programmes</p>
+          <h2 class="rv">Choose your <em>quest.</em></h2>
+          <p class="lead rv">
+            Each programme blends structured learning with hands-on experiences that spark curiosity
+            and build lasting skills.
+          </p>
+          <div class="map">
+            <svg class="path" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+              <path
+                vector-effect="non-scaling-stroke"
+                d="M10 280C80 200 120 150 170 170S300 120 360 80 460 20 500 40 640 160 700 170 860 120 990 40"
+              />
+            </svg>
+            <div class="quests" id="quests"></div>
+          </div>
+          <button class="spark" style="top: 0; right: 2%" aria-label="Curiosity spark">
+            <svg aria-hidden="true"><use href="#spl" /></svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="loop" id="a4" data-alt>
+        <div class="pin">
+          <div class="wrap">
+            <p class="kick"><b>3.5 km</b> The learning loop</p>
+            <h2 class="rv">How learning <em>feels</em> here.</h2>
+            <div class="prog"><i id="lp"></i></div>
+            <button
+              class="spark"
+              style="top: 0; right: max(5vw, 16px)"
+              aria-label="Curiosity spark"
+            >
+              <svg aria-hidden="true"><use href="#spl" /></svg>
+            </button>
+          </div>
+          <div class="track" id="track"></div>
+        </div>
+      </section>
+
+      <section class="alt" id="a5" data-alt aria-labelledby="st-h">
+        <div class="wrap">
+          <p class="kick"><b>5 km</b> Their words</p>
+          <h2 class="rv" id="st-h">Stories from <em>the sky.</em></h2>
+          <p class="lead rv">
+            What our scholars wrote after class, in their own words: messages from the class groups,
+            and handwritten notes.
+          </p>
+          <ul class="photos">
+            <li>
+              <figure class="glass" style="--r: -1.5deg">
+                <img
+                  src="/src/assets/images/photos/jssp-hall.webp"
+                  width="1800"
+                  height="1013"
+                  alt="A hall full of students in school uniform, listening during a session"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption><b>Junior Skill Seed Program</b> · a full hall, all ears</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="glass" style="--r: 1.2deg">
+                <img
+                  src="/src/assets/images/photos/akam-mic.webp"
+                  width="1200"
+                  height="1600"
+                  alt="A child speaking into a microphone"
+                  loading="lazy"
+                  decoding="async"
+                  style="object-position: center 30%"
+                />
+                <figcaption><b>Akam</b> · taking the mic</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="glass" style="--r: -0.8deg">
+                <img
+                  src="/src/assets/images/photos/art-painting.webp"
+                  width="1600"
+                  height="1200"
+                  alt="A girl painting"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption><b>The Art of Learning</b> · learning by making</figcaption>
+              </figure>
+            </li>
+          </ul>
+          <ul class="posts" aria-label="Notes from our scholars">
+            <li class="post glass short" style="--r: -1.5deg">
+              <figure>
+                <blockquote><p>“Best class, I ever attended.”</p></blockquote>
+                <figcaption>
+                  <b>Daksh, Class 5</b><span>On the class WhatsApp group</span>
+                </figcaption>
+              </figure>
+            </li>
+            <li class="post glass" style="--r: 1deg">
+              <figure>
+                <img
+                  class="nimg"
+                  src="/src/assets/images/notes/note-sar.webp"
+                  width="1224"
+                  height="645"
+                  alt="A handwritten note in Malayalam"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <blockquote lang="ml" class="sr-only">
+                  സാറിന്റെ ക്ലാസ്സുകൾ എനിക്ക് ഒരുപാട് ഇഷ്ടപ്പെട്ടു. സാർ ഈ എടുത്തുതന്ന ക്ലാസ്സുകൾ എനിക്ക് കൂടുതൽ അറിവുകൾ
+                  നേടിത്തന്നു. സാർ എടുത്തുതരുന്ന ക്ലാസ്സുകൾ എനിക്ക് നന്നായി മനസ്സിലായി. എനിക്ക് ക്ലാസ്സുകളിൽ
+                  പങ്കെടുത്തതൊക്കെ വളരെ ഉപകാരമായി. സാറിനെ എനിക്ക് മുമ്പേ പരിചയമുണ്ട്. അതുകൊണ്ടാണ് ഞാൻ ഈ ക്ലാസ്സിന്
+                  join ചെയ്യാൻ കാരണം. Thank you sir
+                </blockquote>
+                <blockquote>
+                  <p>
+                    <span class="sr-only">Translation: </span>“I loved Sir’s classes so much. They
+                    gave me so much more to know, and I understood every one of them. I already knew
+                    Sir, and that’s the reason I joined. Thank you, sir.”
+                  </p>
+                </blockquote>
+                <figcaption>
+                  <b>A scholar, in Malayalam</b><span>Handwritten · translated from Malayalam</span>
+                </figcaption>
+              </figure>
+            </li>
+            <li class="post glass" style="--r: -0.8deg">
+              <figure>
+                <blockquote>
+                  <p>
+                    “Today's class was very amazing and I loved it. This is the first time I am
+                    doing marketing. It was a new experience and I understood many things from this
+                    session. I was so excited to have my turn. I really felt like I was a seller! I
+                    wish I had 1 more class like this.”
+                  </p>
+                </blockquote>
+                <figcaption>
+                  <b>Akshara, Class 6</b><span>After her first marketing session</span>
+                </figcaption>
+              </figure>
+            </li>
+            <li class="post glass" style="--r: 1.4deg">
+              <figure>
+                <img
+                  class="nimg tall"
+                  src="/src/assets/images/notes/dinner.webp"
+                  width="890"
+                  height="850"
+                  alt="A plate of ragi roti, green gram, beans, egg, vegetables and curry"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <blockquote>
+                  <p>“My dinner today… made extra nutritious after the Scholaria sessions.”</p>
+                </blockquote>
+                <figcaption>
+                  <b>Aaron, Class 9</b><span>A photo sent to the class group that evening</span>
+                </figcaption>
+              </figure>
+            </li>
+            <li class="post glass" style="--r: -1.2deg">
+              <figure>
+                <blockquote>
+                  <p>
+                    “Today's class: I learnt to ask, take and use only the quantity I need. A right
+                    principle in life. My parents always tell me, but when I heard this in class, I
+                    realised how little attention I paid to my dear parents' words… Today I learnt a
+                    great lesson for life.”
+                  </p>
+                </blockquote>
+                <figcaption>
+                  <b>Aaron, Class 9</b><span>On the class WhatsApp group</span>
+                </figcaption>
+              </figure>
+            </li>
+            <li class="post glass" style="--r: 0.9deg">
+              <figure>
+                <img
+                  class="nimg"
+                  src="/src/assets/images/notes/note-roshan.webp"
+                  width="1458"
+                  height="650"
+                  alt="A handwritten note in Malayalam to Roshan Sir"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <blockquote lang="ml" class="sr-only">
+                  ഞങ്ങളുടെ സ്വന്തം Roshan സാറിന്. സർ, ഈ ഒരു മാസം ഞങ്ങളെ പഠിപ്പിച്ചതിന് ആദ്യം ഒരു വലിയ Thanks.
+                  ഇത്രേം അടിപൊളിയായിട്ട് ഞങ്ങൾക്ക് അറിവ് പകർന്ന് തന്നതിനും Thanks. സർ പഠിപ്പിച്ച ഓരോ കാര്യങ്ങളും
+                  എനിക്ക് മനസ്സിലായി. ഓരോ fun activities ഞങ്ങളെക്കൊണ്ട് ചെയ്യിപ്പിച്ച് class fun ആക്കിയതിനും
+                  Thanks. ഇത്രയും പറഞ്ഞുകൊണ്ട് നിറുത്തുന്നു. Love you so much sir.
+                </blockquote>
+                <blockquote>
+                  <p>
+                    <span class="sr-only">Translation: </span>“To our very own Roshan Sir: a big
+                    thanks for teaching us this month, for sharing knowledge in such an awesome way,
+                    and for making class fun. Love you so much, sir.”
+                  </p>
+                </blockquote>
+                <figcaption>
+                  <b>A scholar, to Roshan Sir</b
+                  ><span>Handwritten · translated from Malayalam</span>
+                </figcaption>
+              </figure>
+            </li>
+            <li class="post glass" style="--r: -1deg">
+              <figure>
+                <blockquote>
+                  <p>
+                    “The class was good, I liked it very much. It was great to have such a fun
+                    teacher. I'm looking forward to her future classes.”
+                  </p>
+                </blockquote>
+                <figcaption>
+                  <b>Adheena, Class 8</b><span>On the class WhatsApp group</span>
+                </figcaption>
+              </figure>
+            </li>
+            <li class="post glass" style="--r: 1.2deg">
+              <figure>
+                <blockquote>
+                  <p>
+                    “It was the best class I have experienced till now. She made it so exciting and
+                    we studied with fun. We had spooky stories! Such a wonderful class.”
+                  </p>
+                </blockquote>
+                <figcaption>
+                  <b>A FunSkool ’26 scholar</b><span>On the FunSkool ’26 group</span>
+                </figcaption>
+              </figure>
+            </li>
+          </ul>
+          <button class="spark" style="top: 10px; right: 0" aria-label="Curiosity spark">
+            <svg aria-hidden="true"><use href="#spl" /></svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="prism" id="a6" data-alt aria-labelledby="pr-h">
+        <div class="pstage">
+          <canvas id="prism" aria-hidden="true"></canvas>
+          <ul class="plabels" id="plabels" aria-hidden="true"></ul>
+          <div class="pcopy">
+            <div class="pblock on" data-b="0">
+              <p class="kick"><b>8 km</b> So why do they write like that?</p>
+              <h2 id="pr-h">Because a light <em>switched on.</em></h2>
+              <p class="lead">
+                Every child walks in with a question. What happens to it next is the part we design.
+              </p>
+            </div>
+            <div class="pblock" data-b="1">
+              <p class="kick"><b>8 km</b> One beam · seven colours</p>
+              <h2>Curiosity goes in. <em>Life skills come out.</em></h2>
+              <p class="lead">
+                Like light through a prism, one curious mind opens into seven skills, colours a
+                child carries for life.
+              </p>
+              <ul class="pchips" id="pchips" aria-hidden="true"></ul>
+            </div>
+          </div>
+          <ul class="sr-only" id="pskills" aria-label="The seven life skills"></ul>
+        </div>
+      </section>
+
+      <section class="alt" id="a7" data-alt>
+        <div class="wrap">
+          <p class="kick"><b>∞</b> Contact</p>
+          <h2 class="rv">What will you <em>wonder</em> about next?</h2>
+          <p class="lead rv">
+            Programme enquiries, registrations or collaborations: call us, chat on WhatsApp, or
+            launch an enquiry. We respond quickly.
+          </p>
+          <div class="contact">
+            <div class="links">
+              <a class="lk glass tilt" href="tel:+918921565598" data-cursor="Call"
+                ><svg viewBox="0 0 42 42" aria-hidden="true">
+                  <rect width="42" height="42" rx="13" fill="#2E9E5F" />
+                  <path
+                    d="M15 11l4 6-2.5 2.5a12 12 0 0 0 6 6L25 23l6 4-2 4c-9 0-18-9-18-18z"
+                    fill="#fff"
+                  />
+                </svg>
+                <div><b>Call us</b><span>+91 89215 65598</span></div></a
+              >
+              <a
+                class="lk glass tilt"
+                id="wa-link"
+                href="https://wa.me/918921565598"
+                target="_blank"
+                rel="noopener"
+                data-cursor="Chat"
+                ><svg viewBox="0 0 42 42" aria-hidden="true">
+                  <rect width="42" height="42" rx="13" fill="#25D366" />
+                  <path
+                    d="M21 9.5a11.5 11.5 0 0 0-9.9 17.3L9.5 32.5l5.9-1.5A11.5 11.5 0 1 0 21 9.5z"
+                    fill="#fff"
+                  />
+                  <path
+                    d="M16.8 15.6c.3-.6.6-.6 1-.6h.7c.2 0 .5 0 .7.6l1 2.3c.1.3 0 .6-.2.8l-.7.8c-.2.2-.2.4 0 .7a8.7 8.7 0 0 0 4.2 3.7c.3.1.5.1.7-.1l.9-1.1c.2-.3.5-.3.8-.2l2.2 1c.3.2.5.3.5.5 0 .9-.4 1.8-1.2 2.3-.9.5-2 .6-3 .3a14 14 0 0 1-7.6-6.6c-.7-1.4-.6-3.2.2-4.4z"
+                    fill="#25D366"
+                  />
+                </svg>
+                <div><b>WhatsApp</b><span>Chat with us · +91 89215 65598</span></div></a
+              >
+              <a class="lk glass tilt" href="mailto:Scholariaeduzone@gmail.com" data-cursor="Write"
+                ><svg viewBox="0 0 42 42" aria-hidden="true">
+                  <rect width="42" height="42" rx="13" fill="#2F86D6" />
+                  <rect x="10" y="13" width="22" height="16" rx="3" fill="#fff" />
+                  <path d="M11 15l10 8 10-8" stroke="#2F86D6" stroke-width="2.4" fill="none" />
+                </svg>
+                <div><b>Email</b><span>Scholariaeduzone@gmail.com</span></div></a
+              >
+              <a
+                class="lk glass tilt"
+                href="https://www.instagram.com/scholaria_eduzone/"
+                target="_blank"
+                rel="noopener"
+                data-cursor="Say hi"
+                ><svg viewBox="0 0 42 42" aria-hidden="true">
+                  <rect width="42" height="42" rx="13" fill="#E0457A" />
+                  <rect
+                    x="11"
+                    y="11"
+                    width="20"
+                    height="20"
+                    rx="6"
+                    stroke="#fff"
+                    stroke-width="2.6"
+                    fill="none"
+                  />
+                  <circle cx="21" cy="21" r="4.6" stroke="#fff" stroke-width="2.6" fill="none" />
+                  <circle cx="27" cy="15" r="1.6" fill="#fff" />
+                </svg>
+                <div><b>Instagram</b><span>@scholaria_eduzone</span></div></a
+              >
+              <a
+                class="lk glass tilt"
+                href="https://www.youtube.com/@ScholariaEduzone"
+                target="_blank"
+                rel="noopener"
+                data-cursor="Watch"
+                ><svg viewBox="0 0 42 42" aria-hidden="true">
+                  <rect width="42" height="42" rx="13" fill="#D0362F" />
+                  <rect x="9" y="13" width="24" height="16" rx="5" fill="#fff" />
+                  <path d="M19 17l6 4-6 4z" fill="#D0362F" />
+                </svg>
+                <div><b>YouTube</b><span>@ScholariaEduzone</span></div></a
+              >
+            </div>
+            <form class="console glass" id="form" novalidate>
+              <h3>Launch an enquiry</h3>
+              <p>
+                Fill this in and your email app opens with everything ready to send. Prefer to chat?
+                Send the same message on WhatsApp.
+              </p>
+              <div class="two">
+                <div>
+                  <label for="f-n">Parent's name</label
+                  ><input id="f-n" required autocomplete="name" />
+                </div>
+                <div>
+                  <label for="f-p">Phone or WhatsApp</label
+                  ><input id="f-p" required type="tel" autocomplete="tel" inputmode="tel" />
+                </div>
+              </div>
+              <div class="two">
+                <div>
+                  <label for="f-a">Child's age</label
+                  ><input id="f-a" type="number" min="3" max="18" inputmode="numeric" />
+                </div>
+                <div>
+                  <label for="f-g">Programme</label
+                  ><select id="f-g">
+                    <option>Not sure yet</option>
+                    <option>Junior Skill Seed Program</option>
+                    <option>Akam</option>
+                    <option>The Art of Learning</option>
+                  </select>
+                </div>
+              </div>
+              <label for="f-m">Your question <span class="opt">(optional)</span></label
+              ><textarea
+                id="f-m"
+                rows="3"
+                placeholder="Timings, venue, a collaboration, anything at all."
+              ></textarea>
+              <div class="acts">
+                <button class="btn pri go mag" id="go" data-cursor="Launch">
+                  Launch enquiry ✦
+                </button>
+                <button class="btn wa mag" type="button" id="wa-go" data-cursor="Chat">
+                  <svg viewBox="8 8 26 26" aria-hidden="true">
+                    <path
+                      d="M21 9.5a11.5 11.5 0 0 0-9.9 17.3L9.5 32.5l5.9-1.5A11.5 11.5 0 1 0 21 9.5z"
+                      fill="#06210F"
+                    />
+                    <path
+                      d="M16.8 15.6c.3-.6.6-.6 1-.6h.7c.2 0 .5 0 .7.6l1 2.3c.1.3 0 .6-.2.8l-.7.8c-.2.2-.2.4 0 .7a8.7 8.7 0 0 0 4.2 3.7c.3.1.5.1.7-.1l.9-1.1c.2-.3.5-.3.8-.2l2.2 1c.3.2.5.3.5.5 0 .9-.4 1.8-1.2 2.3-.9.5-2 .6-3 .3a14 14 0 0 1-7.6-6.6c-.7-1.4-.6-3.2.2-4.4z"
+                      fill="#25D366"
+                    /></svg
+                  >WhatsApp
+                </button>
+              </div>
+              <p class="sent" id="sent" role="status"></p>
+            </form>
+          </div>
+          <button class="spark" style="top: 10px; right: 0" aria-label="Curiosity spark">
+            <svg aria-hidden="true"><use href="#spl" /></svg>
+          </button>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>© 2026 Scholaria Eduzone · Building scholars of the future</span>
+      <nav aria-label="Footer">
+        <a href="#a3">Programmes</a><a href="#a5">Stories</a><a href="#a7">Contact</a
+        ><a href="https://www.instagram.com/scholaria_eduzone/" target="_blank" rel="noopener"
+          >Instagram</a
+        ><a href="https://www.youtube.com/@ScholariaEduzone" target="_blank" rel="noopener"
+          >YouTube</a
+        >
+      </nav>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

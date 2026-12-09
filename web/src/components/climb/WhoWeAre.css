@@ -1,0 +1,217 @@
+/* 500 m: who we are, three trading cards beside the words */
+.who .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+}
+.who .deck {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 26px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  perspective: 1200px;
+}
+.tc {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  animation: bob 7s ease-in-out infinite;
+}
+.tc:nth-child(2) {
+  margin-top: 56px;
+  animation-delay: -2.3s;
+}
+.tc:nth-child(3) {
+  animation-delay: -4.6s;
+}
+.tl {
+  --mx: 50%;
+  --my: 30%;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4.1;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tin {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.3, 1.35, 0.4, 1);
+}
+.tin.flipped {
+  transform: rotateY(180deg);
+}
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 11px;
+  border-radius: 24px;
+  color: #0e1a3a;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid #fff;
+  box-shadow:
+    0 34px 60px -30px rgba(10, 20, 60, 0.55),
+    inset 0 0 0 5px rgba(255, 255, 255, 0.55);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+/* holographic sheen that follows the pointer */
+.front::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 22%, rgba(255, 120, 200, 0.4) 36%, rgba(120, 220, 255, 0.4) 46%, rgba(255, 240, 140, 0.4) 56%, transparent 70%);
+  background-size: 260% 260%;
+  background-position: var(--mx) var(--my);
+  mix-blend-mode: overlay;
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.tc:hover .front::after {
+  opacity: 1;
+}
+.tbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px 9px;
+}
+.tbar b {
+  font: 700 clamp(15px, 1.35vw, 19px)/1.1 var(--sf);
+  letter-spacing: -0.03em;
+}
+.tbar small {
+  padding: 4px 9px;
+  border-radius: 999px;
+  font: 700 11px/1.2 var(--sf);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--c);
+}
+.win {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  background: var(--g);
+  box-shadow: inset 0 -20px 30px -20px rgba(0, 0, 0, 0.15);
+}
+.win svg {
+  width: 88%;
+  height: 88%;
+  filter: drop-shadow(0 14px 12px rgba(0, 0, 0, 0.16));
+}
+.pow {
+  padding: 11px 6px 3px;
+  font: italic 400 clamp(17px, 1.45vw, 21px)/1.2 var(--ser);
+}
+.back {
+  justify-content: center;
+  padding: 22px 20px;
+  color: #fff;
+  background: var(--gb);
+  border-color: rgba(255, 255, 255, 0.6);
+  transform: rotateY(180deg);
+}
+.bh {
+  margin: 0 0 8px;
+  font: 700 clamp(18px, 1.6vw, 23px)/1.1 var(--sf);
+  letter-spacing: -0.03em;
+}
+.bp {
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.bl {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bl li {
+  padding: 7px 11px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.flip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--gline);
+  border-radius: 999px;
+  font: 600 13px/1 var(--sf);
+  color: var(--ink);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.flip:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+.flip svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 980px) {
+  .who .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .who .deck {
+    margin-top: 12px;
+    max-width: 680px;
+  }
+  .tc:nth-child(2) {
+    margin-top: 28px;
+  }
+}
+/* phones: the cards sit in a row you swipe sideways */
+@media (max-width: 640px) {
+  .who .deck {
+    display: flex;
+    gap: 14px;
+    margin-inline: calc(-1 * max(5vw, 20px));
+    padding: 8px max(5vw, 20px) 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .who .deck::-webkit-scrollbar {
+    display: none;
+  }
+  .tc {
+    flex: 0 0 min(54vw, 214px);
+    scroll-snap-align: center;
+    animation: none;
+  }
+  .tc:nth-child(2) {
+    margin-top: 0;
+  }
+}

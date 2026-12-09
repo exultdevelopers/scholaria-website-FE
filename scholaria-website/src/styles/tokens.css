@@ -1,0 +1,18 @@
+/* Design tokens. Colours that change with the sky are rewritten at runtime by src/sky/theme.js. */
+:root {
+  color-scheme: light;
+  --ink: #0e1a3a;
+  --ink2: rgba(14, 26, 58, 0.74);
+  --glass: rgba(255, 255, 255, 0.3);
+  --gline: rgba(255, 255, 255, 0.6);
+  --acc: #9211a7;
+  --leaf: #8fd35a;
+  --onleaf: #12300a;
+  --page: #faf9fa;
+  --focus: #9211a7;
+  --brandc: #9211a7;
+  --cloud: #fff;
+  --disp: 'Unbounded', system-ui, sans-serif;
+  --ser: 'Instrument Serif', Georgia, serif;
+  --body: 'Nunito', system-ui, sans-serif;
+}

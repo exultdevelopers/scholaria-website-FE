@@ -1,0 +1,442 @@
+/* 2 km: choose your quest */
+.map {
+  position: relative;
+  margin-top: 18px;
+}
+.path {
+  position: absolute;
+  left: 0;
+  top: 40px;
+  width: 100%;
+  height: 300px;
+  overflow: visible;
+  pointer-events: none;
+}
+.path path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-dasharray: 1 14;
+  stroke-linecap: round;
+  opacity: 0.95;
+  animation: dash 2.6s linear infinite;
+}
+.quests {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.6vw, 34px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.isle {
+  position: relative;
+  color: #0e1a3a;
+}
+.isle:nth-child(1),
+.isle:nth-child(3) {
+  margin-top: 56px;
+}
+.isle .art {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  height: clamp(150px, 17vw, 200px);
+  cursor: pointer;
+  animation: bob 6s ease-in-out infinite;
+}
+.isle:nth-child(2) .art {
+  animation-delay: -2s;
+}
+.isle:nth-child(3) .art {
+  animation-delay: -4s;
+}
+.lift {
+  position: relative;
+  width: 100%;
+  max-width: 250px;
+  transition: transform 0.6s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.isle:hover .lift,
+.isle:focus-within .lift {
+  transform: translateY(-14px) scale(1.05) rotate(-1.5deg);
+}
+.lift svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 22px 16px rgba(10, 20, 60, 0.22));
+}
+.lvl {
+  position: absolute;
+  top: -6px;
+  left: 6%;
+  z-index: 1;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font: 700 12px/1 var(--sf);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--c);
+  box-shadow: 0 8px 18px -8px var(--c);
+  transform: rotate(-6deg);
+}
+.shd {
+  width: 46%;
+  height: 14px;
+  margin: 6px auto 0;
+  border-radius: 50%;
+  background: radial-gradient(rgba(14, 26, 58, 0.22), transparent 70%);
+  transition:
+    transform 0.6s,
+    opacity 0.6s;
+}
+.isle:hover .shd {
+  transform: scale(0.75);
+  opacity: 0.6;
+}
+/* the cloud each island rests on: the programme's card */
+.cc {
+  position: relative;
+  isolation: isolate;
+  margin-top: 22px;
+  padding: 24px 22px 20px;
+  border-radius: 40px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 0 0 10px rgba(255, 255, 255, 0.16),
+    0 0 60px 20px rgba(255, 255, 255, 0.3);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.cc::before,
+.cc::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.82);
+}
+.cc::before {
+  width: 110px;
+  height: 110px;
+  top: -42px;
+  left: 14%;
+}
+.cc::after {
+  width: 80px;
+  height: 80px;
+  top: -28px;
+  right: 14%;
+}
+.isle:hover .cc {
+  transform: translateY(-4px);
+}
+.cc h3 {
+  margin: 0 0 4px;
+  font: 700 clamp(19px, 1.6vw, 22px)/1.15 var(--sf);
+  letter-spacing: -0.03em;
+}
+.cc .tag {
+  margin: 0 0 8px;
+  font: italic 400 19px/1.25 var(--ser);
+}
+.cc .short {
+  margin: 0 0 16px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: rgba(14, 26, 58, 0.8);
+}
+.btn.sm {
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 15px;
+}
+.cc .btn.gl {
+  color: #0e1a3a;
+  background: #fff;
+  border-color: var(--c);
+}
+.cc .btn.gl:hover {
+  color: #fff;
+  background: var(--c);
+}
+@media (max-width: 900px) {
+  .path {
+    display: none;
+  }
+  .quests {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+    margin-inline: auto;
+    gap: 22px;
+  }
+  .isle:nth-child(1),
+  .isle:nth-child(3) {
+    margin-top: 0;
+  }
+  /* phones: island beside its card */
+  .isle {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+  }
+  .isle .art {
+    height: auto;
+  }
+  .lvl {
+    font-size: 10px;
+    padding: 5px 8px;
+  }
+  .cc {
+    margin: 0;
+    padding: 18px 18px 16px;
+    border-radius: 28px;
+  }
+  .cc::before,
+  .cc::after {
+    display: none;
+  }
+  .cc .short,
+  .cc .tag {
+    display: none;
+  }
+  .cc h3 {
+    margin-bottom: 12px;
+  }
+}
+
+/* the bank of cloud that rolls across when a quest opens */
+.wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+}
+.wipe i {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 45%, rgba(255, 255, 255, 0) 70%);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.6s cubic-bezier(0.7, 0, 0.3, 1);
+}
+.wipe.on i {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* the programme's sheet */
+.sheet {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--sink);
+  background: var(--wx);
+  transition: opacity 0.45s;
+}
+.sheet.leaving {
+  opacity: 0;
+}
+.sheet::backdrop {
+  background: rgba(255, 255, 255, 0.9);
+}
+.sh {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 88px max(5vw, 20px) 64px;
+}
+.sheet-x {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  font: 600 15px/1 var(--sf);
+  color: var(--sink);
+  background: rgba(255, 255, 255, 0.24);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+}
+.sheet-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 30px;
+  align-items: center;
+}
+.sheet-k {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font: 700 12px/1 var(--sf);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--c);
+}
+.sheet h2 {
+  margin: 0 0 6px;
+  font: 700 clamp(36px, 5.4vw, 64px)/1.02 var(--sf);
+  letter-spacing: -0.045em;
+}
+.gloss {
+  margin: 0 0 6px;
+  font-size: 17px;
+  opacity: 0.9;
+}
+.sheet-tag {
+  margin: 8px 0 14px;
+  font: italic 400 clamp(22px, 2.4vw, 28px)/1.2 var(--ser);
+}
+.sheet-lead {
+  max-width: 54ch;
+  font-size: 18px;
+  line-height: 1.55;
+}
+.sheet-art {
+  width: 100%;
+  max-width: 400px;
+  justify-self: center;
+  filter: drop-shadow(0 30px 24px rgba(0, 0, 0, 0.2));
+  animation: bob 6s ease-in-out infinite;
+}
+.sheet-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 22px;
+  margin-top: 26px;
+  align-items: stretch;
+}
+.sheet-photo {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 6px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 30px 50px -30px rgba(0, 0, 0, 0.45);
+  transform: rotate(-1.2deg);
+}
+.sheet-photo img {
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  max-height: 340px;
+  object-fit: cover;
+}
+.sp {
+  margin-top: 22px;
+  padding: 22px 24px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+.sheet-grid .sp {
+  margin-top: 0;
+}
+.sp h3 {
+  margin: 0 0 12px;
+  font: 700 20px/1.2 var(--sf);
+  letter-spacing: -0.02em;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chips li {
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+.sp-note {
+  margin-top: 14px;
+  font-size: 15px;
+}
+.sheet details {
+  border-top: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 12px 0;
+}
+.sheet details:first-of-type {
+  border-top: 0;
+}
+.sheet summary {
+  min-height: 28px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sheet details p {
+  margin-top: 6px;
+  line-height: 1.5;
+}
+.sheet-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+.btn.ghost {
+  color: var(--sink);
+  background: transparent;
+  border-color: currentColor;
+}
+.btn.ghost:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+@media (max-width: 760px) {
+  .sheet-top,
+  .sheet-grid {
+    grid-template-columns: 1fr;
+  }
+  .sheet-art {
+    max-width: 240px;
+    grid-row: 1;
+  }
+  .sh {
+    padding-top: 76px;
+  }
+}
+@media (min-width: 901px) and (max-height: 820px) {
+  .isle .art {
+    height: 124px;
+  }
+  .lift {
+    max-width: 180px;
+  }
+  .isle:nth-child(1),
+  .isle:nth-child(3) {
+    margin-top: 34px;
+  }
+  .cc {
+    margin-top: 14px;
+    padding: 18px 18px 16px;
+  }
+  .cc .short {
+    display: none;
+  }
+  .path {
+    top: 10px;
+    height: 200px;
+  }
+}

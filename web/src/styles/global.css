@@ -1,0 +1,293 @@
+/* Inter, self-hosted (SIL Open Font License). Latin range, variable weight 400–800. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #fbf7f0;
+  --ink: #0e1a3a;
+  --ink2: rgba(14, 26, 58, 0.72);
+  --ink3: rgba(14, 26, 58, 0.66); /* ≥ 4.5:1 on paper (WCAG 1.4.3) */
+  --acc: #ff5e57; /* decoration only: glows, dots, rings */
+  --acc-btn: #d0362f; /* coral behind white text: 4.9:1 */
+  --acc-ink: #b42b25; /* coral text on paper and over the hero's warm glow: ≥ 4.5:1 */
+  --gold: #ffd65a;
+  --brand: #6b2d8b; /* "scholaria" in the logo */
+  --slate: #50586d; /* "eduzone" in the logo */
+  /* Apple-style: SF Pro on Apple devices, Inter everywhere else */
+  --sf: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', system-ui, sans-serif;
+  --ser: 'Instrument Serif', Georgia, serif;
+  --mono: 'Space Mono', ui-monospace, monospace;
+  --logo: 'Geist', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  overflow-x: clip; /* nothing may push the page sideways */
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 17px/1.6 var(--sf);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+a {
+  color: inherit;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--acc);
+  outline-offset: 3px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+/* the custom cursor replaces the system one on mouse devices */
+.has-cursor,
+.has-cursor * {
+  cursor: none !important;
+}
+
+/* "skip" shortcut out of the long pinned sections */
+.skip {
+  position: absolute;
+  right: calc(max(2.4vw, 14px) + 66px); /* clear of the back-to-top button */
+  bottom: calc(max(2.4vw, 14px) + 9px);
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border-radius: 999px;
+  font: 500 13px/1 var(--sf);
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.skip:hover {
+  transform: translateY(2px);
+}
+.skip-light {
+  color: var(--ink2);
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(14, 26, 58, 0.12);
+}
+.skip-light:hover {
+  background: #fff;
+}
+.skip-dark {
+  color: #fff;
+  background: rgba(12, 10, 22, 0.72); /* stays readable even over a bright sky */
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+.skip-dark:hover {
+  background: rgba(12, 10, 22, 0.86);
+}
+@media (max-width: 759px) {
+  .skip {
+    top: 74px;
+    bottom: auto;
+    right: 14px;
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}
+
+/* ---------- back to top (bottom-right on every section) ---------- */
+.totop {
+  position: fixed;
+  right: max(2.4vw, 14px);
+  bottom: max(2.4vw, 14px);
+  z-index: 80;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 10px 26px -10px rgba(40, 20, 60, 0.45);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(0.9);
+  transition:
+    opacity 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s 0.4s,
+    background 0.3s;
+}
+.totop.on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+.totop:hover {
+  background: #fff;
+  transform: translateY(-3px);
+}
+.totop svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.totop circle {
+  fill: none;
+  stroke-width: 2.4;
+}
+.totop-track {
+  stroke: rgba(107, 45, 139, 0.14);
+}
+.totop-ring {
+  stroke: var(--brand);
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 24px 24px;
+}
+.totop-arrow {
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.totop:hover .totop-arrow {
+  transform: translateY(-2px);
+}
+.totop:focus-visible {
+  outline: 3px solid var(--acc);
+  outline-offset: 3px;
+}
+/* on the dark sections */
+.on-dark .totop {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.16) inset,
+    0 10px 26px -10px rgba(0, 0, 0, 0.6);
+}
+.on-dark .totop:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+.on-dark .totop-track {
+  stroke: rgba(255, 255, 255, 0.16);
+}
+.on-dark .totop-ring,
+.on-dark .totop-arrow {
+  stroke: #fff4e2;
+}
+@media (max-width: 759px) {
+  .totop {
+    width: 46px;
+    height: 46px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .totop {
+    transition: none;
+  }
+}
+
+/* ---------- pause animations (WCAG 2.2.2) ---------- */
+.motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px 7px 9px;
+  border: 1px solid rgba(14, 26, 58, 0.22);
+  border-radius: 999px;
+  font: 400 11px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink2);
+  background: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: background 0.25s;
+}
+.motion-toggle:hover {
+  background: #fff;
+}
+.motion-toggle svg {
+  width: 12px;
+  height: 12px;
+}
+/* CSS animations stop too */
+.still *,
+.still *::before,
+.still *::after {
+  animation-play-state: paused !important;
+}
+
+/* keep focused things clear of the fixed menu and the back-to-top button (WCAG 2.4.11) */
+html {
+  scroll-padding-top: 92px;
+  scroll-padding-bottom: 84px;
+}
+/* very short windows (e.g. 400% zoom): pinned stages let their content scroll instead of clipping it */
+@media (max-height: 479px) {
+  html .notes-stage,
+  html .prog-stage,
+  html .about-stage {
+    overflow-y: auto; /* (more specific than each section's own overflow: hidden) */
+  }
+}
+/* "skip to content": the first thing a keyboard user reaches (WCAG 2.4.1) */
+.skiplink {
+  position: fixed;
+  left: 12px;
+  top: 12px;
+  z-index: 200;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font: 600 14px/1 var(--sf);
+  color: #fff;
+  background: var(--brand);
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform 0.2s;
+}
+.skiplink:focus {
+  transform: none;
+}
+
+main:focus {
+  outline: none;
+}

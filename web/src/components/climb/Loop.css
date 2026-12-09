@@ -1,0 +1,227 @@
+/* 3.5 km: the learning loop, pinned while its frames slide past */
+.loop {
+  --ink: #0e1a3a;
+  --ink2: rgba(14, 26, 58, 0.86);
+  --glass: rgba(255, 255, 255, 0.34);
+  --gline: rgba(255, 255, 255, 0.66);
+  position: relative;
+  height: calc(var(--n) * 100vh);
+  height: calc(var(--n) * 100svh);
+  color: var(--ink);
+}
+/* one marker per frame, for the pager */
+.loop-pg {
+  position: absolute;
+  left: 0;
+  top: calc(var(--i) * 100vh);
+  top: calc(var(--i) * 100svh);
+  width: 1px;
+  height: 100vh;
+  height: 100svh;
+  pointer-events: none;
+}
+.pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding: 96px 0 32px;
+}
+.pin > .wrap {
+  max-width: 1340px;
+  padding-inline: max(5vw, 20px);
+}
+@media (min-width: 901px) {
+  .pin > .wrap {
+    padding-inline: max(5vw, 104px);
+  }
+}
+.loop h2 {
+  margin: 0;
+  font: 700 clamp(34px, 4.8vw, 62px)/1.04 var(--sf);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.loop h2 em {
+  font: italic 400 1.14em/1 var(--ser);
+  letter-spacing: -0.01em;
+}
+.prog {
+  max-width: 420px;
+  height: 5px;
+  margin-top: 22px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--gline);
+}
+.prog i {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: var(--acc-btn);
+  transform: scaleX(0.25);
+  transform-origin: left;
+}
+.track {
+  display: flex;
+  gap: 26px;
+  margin: 28px 0 0;
+  padding: 0 max(5vw, 20px);
+  list-style: none;
+  will-change: transform;
+}
+/* room after the last frame (a flex row's end padding doesn't count towards its scroll width) */
+.track::after {
+  content: '';
+  flex: 0 0 max(5vw, 20px);
+}
+@media (min-width: 901px) {
+  .track {
+    padding-inline: max(5vw, 104px);
+  }
+  .track::after {
+    flex-basis: max(5vw, 104px);
+  }
+}
+.frame {
+  flex: 0 0 min(680px, 86vw);
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
+  padding: 26px 28px;
+  border-radius: 30px;
+  color: #14203f;
+  background: rgba(255, 253, 250, 0.95);
+  box-shadow:
+    0 30px 60px -30px rgba(10, 10, 40, 0.6),
+    inset 0 0 0 1.5px #fff;
+  transform: scale(0.94);
+  transition:
+    transform 0.6s,
+    box-shadow 0.6s;
+}
+.frame.on {
+  transform: none;
+  box-shadow:
+    0 40px 80px -30px rgba(10, 10, 40, 0.7),
+    0 0 0 3px var(--fc),
+    inset 0 0 0 1.5px #fff;
+}
+.fart {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1.05;
+  border-radius: 22px;
+  background: var(--fbg);
+}
+.fart svg {
+  width: 82%;
+  height: auto;
+}
+.fstep {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font: 700 12px/1 var(--sf);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  background: color-mix(in srgb, var(--fc) 78%, #000); /* deepened for white text (≥ 4.5:1) */
+}
+.frame h3 {
+  margin: 10px 0 8px;
+  font: 700 clamp(26px, 2.6vw, 34px)/1.05 var(--sf);
+  letter-spacing: -0.04em;
+}
+.frame p {
+  margin: 0 0 12px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #33405f;
+}
+.frame ul {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.frame li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 15px;
+  font-weight: 600;
+}
+.frame li::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--fc);
+  transform: translateY(-1px);
+}
+.frame .why {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font: italic 400 19px/1.3 var(--ser);
+  color: #14203f;
+  background: var(--fbg);
+}
+@media (max-width: 640px) {
+  .frame {
+    position: relative;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 18px;
+  }
+  .fart {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 68px;
+    aspect-ratio: 1;
+  }
+  .frame h3 {
+    margin: 8px 76px 6px 0;
+  }
+  .frame p {
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+  .frame ul {
+    margin-bottom: 8px;
+  }
+  .frame .why {
+    font-size: 17px;
+  }
+}
+@media (max-width: 640px) and (max-height: 760px) {
+  .frame ul {
+    display: none;
+  }
+}
+/* very short windows: no pinning, the frames simply stack */
+@media (max-height: 479px) {
+  .loop {
+    height: auto;
+  }
+  .pin {
+    position: relative;
+    height: auto;
+  }
+  .track {
+    flex-direction: column;
+    transform: none !important;
+  }
+  .loop-pg {
+    display: none;
+  }
+}

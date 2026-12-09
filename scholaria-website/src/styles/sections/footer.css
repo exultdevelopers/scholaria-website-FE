@@ -1,0 +1,47 @@
+/* Site footer. */
+footer {
+  padding: 30px max(5vw, 16px) 40px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  justify-content: space-between;
+  color: var(--ink2);
+  font-size: 15px;
+  border-top: 1px solid var(--gline);
+}
+footer nav a {
+  text-decoration: none;
+  font-weight: 700;
+}
+footer nav a:hover {
+  text-decoration: underline;
+}
+@media (min-width: 900px) {
+  footer {
+    padding-inline: max(5vw, 112px);
+  }
+}
+footer nav {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+/* Phones: centred, compact footer. */
+@media (max-width: 640px) {
+  footer {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    padding: 26px 16px 32px;
+    font-size: 14px;
+  }
+  footer nav {
+    justify-content: center;
+    gap: 6px 16px;
+  }
+  footer nav a {
+    display: inline-block;
+    padding: 6px 2px;
+  }
+}

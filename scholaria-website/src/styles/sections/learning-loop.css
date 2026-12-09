@@ -1,0 +1,207 @@
+/* 3.5 km: the pinned, sideways-scrolling learning loop. */
+.loop {
+  position: relative;
+  height: 340vh;
+}
+.pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 96px 0 32px;
+}
+.pin > .wrap {
+  padding-inline: max(5vw, 16px);
+  max-width: 1340px;
+}
+@media (min-width: 900px) {
+  .pin > .wrap {
+    padding-inline: max(5vw, 112px);
+  }
+}
+.track {
+  display: flex;
+  gap: 26px;
+  padding-inline: max(5vw, 16px);
+  margin-top: 30px;
+  will-change: transform;
+}
+@media (min-width: 900px) {
+  .track {
+    padding-inline: max(5vw, 112px);
+  }
+}
+.track::after {
+  content: '';
+  flex: 0 0 1px;
+}
+.frame {
+  flex: 0 0 min(680px, 86vw);
+  padding: 26px 28px;
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
+  border-radius: 30px;
+  background: var(--page);
+  color: #14203f;
+  box-shadow:
+    0 30px 60px -30px rgba(10, 10, 40, 0.6),
+    inset 0 0 0 1.5px #fff;
+  transform: scale(0.94);
+  transition:
+    transform 0.6s,
+    box-shadow 0.6s;
+}
+.frame.on {
+  transform: none;
+  box-shadow:
+    0 40px 80px -30px rgba(10, 10, 40, 0.7),
+    0 0 0 3px var(--fc),
+    inset 0 0 0 1.5px #fff;
+}
+.fart {
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  background: var(--fbg);
+  aspect-ratio: 1/1.05;
+}
+.frame svg {
+  width: 82%;
+  height: auto;
+}
+.frame b {
+  display: inline-block;
+  font: 800 13px var(--body);
+  color: #fff;
+  background: var(--fc);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.frame h3 {
+  font: 600 clamp(24px, 2.6vw, 32px) var(--disp);
+  margin: 10px 0 8px;
+  letter-spacing: -0.03em;
+}
+.frame p {
+  margin: 0 0 12px;
+  color: #33405f;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.frame ul {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+.frame li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 15px;
+  font-weight: 700;
+  color: #14203f;
+}
+.frame li::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--fc);
+  transform: translateY(-1px);
+}
+.why {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--fbg);
+  font: 800 15.5px/1.4 var(--body);
+  color: #14203f;
+}
+.prog {
+  height: 5px;
+  border-radius: 5px;
+  background: var(--gline);
+  margin-top: 26px;
+  max-width: 420px;
+  overflow: hidden;
+}
+.prog i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--acc);
+  border-radius: 5px;
+}
+/* Phones: no pinning or sideways scroll; the four steps stack as compact cards. */
+@media (max-width: 640px) {
+  .loop {
+    height: auto;
+  }
+  .pin {
+    position: relative;
+    height: auto;
+    overflow: visible;
+    padding: 88px 0 48px;
+  }
+  .prog {
+    display: none;
+  }
+  .track {
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 22px;
+    transform: none;
+  }
+  .track::after {
+    display: none;
+  }
+  .frame,
+  .frame.on {
+    position: relative;
+    flex: none;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 18px 18px 16px;
+    border-radius: 24px;
+    transform: none;
+    box-shadow:
+      0 20px 40px -26px rgba(10, 10, 40, 0.6),
+      inset 0 0 0 1.5px #fff,
+      inset 4px 0 0 var(--fc);
+  }
+  .fart {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 60px;
+    aspect-ratio: 1;
+    border-radius: 16px;
+  }
+  .frame h3 {
+    margin: 8px 70px 6px 0;
+    font-size: 24px;
+  }
+  .frame p {
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+  .frame ul {
+    margin-bottom: 10px;
+    gap: 4px;
+  }
+  .frame li {
+    font-size: 14.5px;
+  }
+  .why {
+    font-size: 15px;
+  }
+}
